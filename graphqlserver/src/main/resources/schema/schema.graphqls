@@ -1,0 +1,36 @@
+type Query {
+    books: [Book]
+    getBook(id: Int): Book
+    authors: [Author]
+    getAuthor(id: Int): Author
+}
+
+type Mutation{
+    """ create a book """
+    addBook(bookDetails: BookDetails!): Book!
+
+    """ create author """
+    addAuthor(authorDetails: AuthorDetails!): Author!
+}
+
+type Book {
+    id: Int
+    name: String
+    pageCount: Int
+    author: Author
+}
+
+type Author{
+    id: Int
+    name: String
+}
+
+input BookDetails{
+    name: String!
+    pageCount: Int!
+    authorId: Int
+}
+
+input AuthorDetails{
+    name: String!
+}
