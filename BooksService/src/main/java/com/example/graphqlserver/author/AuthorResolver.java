@@ -1,12 +1,12 @@
 package com.example.graphqlserver.author;
 
-import com.example.graphqlserver.book.Book;
 import com.netflix.dgs.codegen.generated.types.AuthorDetails;
 import com.netflix.graphql.dgs.DgsComponent;
 import com.netflix.graphql.dgs.DgsMutation;
 import com.netflix.graphql.dgs.DgsQuery;
 import com.netflix.graphql.dgs.InputArgument;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -27,6 +27,7 @@ public class AuthorResolver {
     }
 
     @DgsMutation
+    @PreAuthorize("hasAuthority('CREATE_AUTHOR')")
     public Author addAuthor(@InputArgument AuthorDetails authorDetails){
         return authorRepository.save(
                 Author.builder()

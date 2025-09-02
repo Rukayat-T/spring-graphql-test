@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    container_name: auth-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://service-docks-test-db:5432/servicedockstestdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: Ruka
+    ports:
+      - "8081:8080"
+    networks:
+      - serviceDocks
+
+networks:
+  serviceDocks:
+    external: true
